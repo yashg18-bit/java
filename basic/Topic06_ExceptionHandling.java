@@ -23,7 +23,7 @@ public class Topic06_ExceptionHandling {
     static void fundamentals() {
         System.out.println("--- Fundamentals ---");
         // int x = 5 / 0;                 // ArithmeticException -> crash if unhandled
-        System.out.println("Stack trace example:");
+        System.out.println("Exception info example:");
         try { Object o = null; o.toString(); }
         catch (NullPointerException e) {
             System.out.println(e.getMessage());           // message
@@ -92,9 +92,8 @@ public class Topic06_ExceptionHandling {
         try { System.out.println("try"); int x = 1 / 0; }
         catch (Exception e) { System.out.println("catch"); }
         finally { System.out.println("finally always runs"); }
-        System.out.println("tricky returns: " + tricky());      // 3
+        System.out.println("tricky returns: " + tricky());      // 1 (finally runs, but try's return value is kept)
     }
-    @SuppressWarnings("finally")
     static int tricky() {
         try { return 1; }
         finally { System.out.println("finally before return"); }   // runs, but return 1 is kept

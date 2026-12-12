@@ -243,7 +243,10 @@ public class Topic05_OOP {
         // default   |  yes  |  yes    |   no     |  no
         // protected |  yes  |  yes    |  yes     |  no
         // public    |  yes  |  yes    |  yes     |  yes
-        System.out.println(a.pub + a.prot + a.def);  // private not accessible here (outside Access)
+        System.out.println(a.pub + a.prot + a.def);
+        // NOTE: a.priv would compile HERE only because Access is nested inside Topic05_OOP
+        // (nested classes share private access with their top-level class).
+        // From a separate top-level class, a.priv is a compile error.
     }
     static class Access {
         public int pub = 1;
