@@ -1,0 +1,19 @@
+1)it is used to store the ordered collection of elements 
+2)can have duplicates
+
+ arraylist  - dynamically incr the size unlike array 
+ 
+ Arraylist<Integer> arrylist = new Arraylist<>(1000); // initial capacity of 1000
+List<Integer> arrylist = new Arraylist<>();
+list.add(10);
+list.size(); // returns the number of elements in the list
+for(int i=0; i<list.size(); i++){
+    System.out.println(list.get(i)); // retrieves the element at index i
+} 
+list.remove(0); // removes the element at index 0
+list.add(20); // adds an element to the end of the list
+list.add(1, 30); // adds an element at index 1
+list.set(1, 40); // replaces the element at index 1 with 40 
+time complexity of arraylist is O(1) for get and set operations, O(n) for add and remove operations in the worst case.
+size increase by 1.5 times 
+arraylist.asList() - returns a fixed-size list backed by the specified array
