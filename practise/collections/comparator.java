@@ -1,20 +1,30 @@
-List<Integors> marks = new ArrayList<>();
-marks.add(85);
-marks.add(90);
-marks.add(75);
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
 
-List<String> words =  ArrayList.<String>asList("apple", "banana", "cherry");
-words,sort(Comparator.naturalOrder()); // sorts the list in natural order
+class comparator {
+    public static void main(String[] args) {
+        List<Integer> marks = new ArrayList<>();
+        marks.add(85);
+        marks.add(90);
+        marks.add(75);
 
-// if we want any custom logic then we use custom logic with comparator 
-// use of lamba exp or anonymous class to implement comparator interface
- class CustomComparator implements Comparator<Integer> {
-    @Override
-    public int compare(Integer a, Integer b) {
-        return b - a; // sorts in descending order
+        List<String> words = new ArrayList<>(Arrays.asList("apple", "banana", "cherry"));
+        words.sort(Comparator.naturalOrder()); // sorts the list in natural order
+
+        // Use a custom comparator to sort marks in descending order.
+        marks.sort(new CustomComparator());
+
+        // Lambda expressions can also define custom sorting logic.
+        marks.sort((a, b) -> Integer.compare(b, a));
+        words.sort(Comparator.comparingInt(String::length)); // sorts by string length
     }
 
-    //using lamba expression 
-    list.sort((a, b) -> b - a); // sorts in descending order using lambda expression    
-    words.sort((a, b) -> a.length() - b.length()); // sorts based on length of the string
+    static class CustomComparator implements Comparator<Integer> {
+        @Override
+        public int compare(Integer a, Integer b) {
+            return Integer.compare(b, a); // sorts in descending order
+        }
+    }
     
