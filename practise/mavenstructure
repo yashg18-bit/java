@@ -1,0 +1,9 @@
+standard structure of any maven project 
+
+
+ com.chaicode: chai-order-cli : 1.0.0
+   |                 |            |
+   |                 |            |
+   group id      artifact id   version 
+
+   
